@@ -1,6 +1,6 @@
 # Arbitrum liquidations and Chainlink SVR auctions, 8 November – 7 December 2026
 
-Every liquidation on eleven Arbitrum lending markets over one week, and every Chainlink Smart Value Recapture (SVR) auction among them, measured by [Fiftysix](https://fiftysix.tech) from its own Arbitrum node. The watcher that collected it only reads from the chain and holds no keys.
+Every liquidation on eleven Arbitrum lending markets over 30 days, and every Chainlink Smart Value Recapture (SVR) auction among them, measured by [Fiftysix](https://fiftysix.tech) from its own Arbitrum node. The watcher that collected it only reads from the chain and holds no keys.
 
 **Analysis:** [Who Keeps the Liquidation Bonus](https://fiftysix.tech/solver/aave-liquidation-bonus-arbitrum/), on what the auctions leave the liquidators who win them.
 
@@ -12,9 +12,9 @@ This is the second version, extended on 8 December 2026 to cover the 3–5 Decem
 
 - **6,501 liquidations** in 10 of the 11 markets watched. 1,741 of them happened inside a Chainlink SVR auction.
 - **574 auctions**, won by 42 different solvers. The most active won 52% of them.
-- **The winning bid takes almost the whole bonus.** Across the 121 auctions we could fully price, the winning bid was a median of 97% of the bonus the liquidations paid. One auction in ten was below 92%, and one in ten above 101%.
-- **The winner keeps very little.** The bonus minus the bid was a median of $1.64 per auction, before gas and before the cost of selling the seized collateral.
-- **A higher bid failed twice.** In 2 auctions, a higher bid landed on-chain but failed, and the next solver won with a lower bid.
+- **The winning bid against the bonus.** Across the 491 auctions we could fully price, the winning bid was a median of 96% of the bonus the liquidations paid. One auction in ten was below 50%, and one in ten above 102%.
+- **Bonus minus bid** was a median of $2.49 per auction, before gas and before the cost of selling the seized collateral. In a fast market that cost can take most of the gap; the analysis breaks down what winners actually kept.
+- **A higher bid failed 20 times.** In 20 auctions, a higher bid landed on-chain but failed, and the next solver won with a lower bid.
 
 ## Files
 
@@ -84,7 +84,7 @@ Pass full 66-character hashes. `RPC` defaults to `http://127.0.0.1:8547`, a loca
 
 ## Known limits
 
-- The bonus is valued at oracle prices. What a winner actually makes depends on the price it sells the collateral at, which in fast markets in this window differed from the oracle by roughly ±1.5%.
+- The bonus is valued at oracle prices. What a winner actually makes depends on the price it sells the collateral at, which in fast markets differed from the oracle by several percent: in the 3–5 December 2026 crash, collateral sold for up to about 4% below it.
 - Coverage is the markets in `markets.csv`. Other Arbitrum lenders are not included.
 - The watcher restarted repeatedly on 8–9 November 2026. That affected how long positions were seen open, which is not part of this dataset. Every liquidation and auction from those days was recovered from the chain's logs and receipts.
 
