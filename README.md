@@ -1,15 +1,17 @@
-# Arbitrum liquidations and Chainlink SVR auctions, 8–15 November 2026
+# Arbitrum liquidations and Chainlink SVR auctions, 8 November – 7 December 2026
 
 Every liquidation on eleven Arbitrum lending markets over one week, and every Chainlink Smart Value Recapture (SVR) auction among them, measured by [Fiftysix](https://fiftysix.tech) from its own Arbitrum node. The watcher that collected it only reads from the chain and holds no keys.
 
 **Analysis:** [Who Keeps the Liquidation Bonus](https://fiftysix.tech/solver/aave-liquidation-bonus-arbitrum/), on what the auctions leave the liquidators who win them.
 
-The window is 8 November 2026 00:00 UTC up to (not including) 16 November 2026 00:00 UTC.
+The window is 8 November 2026 00:00 UTC up to (not including) 8 December 2026 00:00 UTC.
+
+This is the second version, extended on 8 December 2026 to cover the 3–5 December crash. The first version, published on 17 November and covering 8–15 November, is the git tag `post-2026-11-17`.
 
 ## At a glance
 
-- **428 liquidations** in 6 of the 11 markets watched. 264 of them happened inside a Chainlink SVR auction.
-- **136 auctions**, won by 13 different solvers. The most active won 64% of them.
+- **6,501 liquidations** in 10 of the 11 markets watched. 1,741 of them happened inside a Chainlink SVR auction.
+- **574 auctions**, won by 42 different solvers. The most active won 52% of them.
 - **The winning bid takes almost the whole bonus.** Across the 121 auctions we could fully price, the winning bid was a median of 97% of the bonus the liquidations paid. One auction in ten was below 92%, and one in ten above 101%.
 - **The winner keeps very little.** The bonus minus the bid was a median of $1.64 per auction, before gas and before the cost of selling the seized collateral.
 - **A higher bid failed twice.** In 2 auctions, a higher bid landed on-chain but failed, and the next solver won with a lower bid.
@@ -18,8 +20,8 @@ The window is 8 November 2026 00:00 UTC up to (not including) 16 November 2026 0
 
 | File | What it holds |
 |---|---|
-| `auctions.csv` | One row per SVR auction transaction (136 rows) |
-| `liquidations.csv` | One row per liquidation event (428 rows) |
+| `auctions.csv` | One row per SVR auction transaction (574 rows) |
+| `liquidations.csv` | One row per liquidation event (6,501 rows) |
 | `markets.csv` | The markets watched, with their contract addresses (12 rows; 11 watched) |
 | `check_tx.py` | Checks any transaction against an Arbitrum node. Python 3, standard library only |
 | `LICENSE` | CC BY 4.0 |
@@ -100,6 +102,6 @@ If you find another, please open an issue.
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use it for anything, with credit. Please cite as:
 
-> Fiftysix (2026). *Arbitrum liquidations and Chainlink SVR auctions, 8–15 November 2026.* https://github.com/fiftysixtech/arbitrum-liquidations-2026-11
+> Fiftysix (2026). *Arbitrum liquidations and Chainlink SVR auctions, 8 November – 7 December 2026.* https://github.com/fiftysixtech/arbitrum-liquidations-2026-11
 
 GitHub's "Cite this repository" button gives the same in other formats.
