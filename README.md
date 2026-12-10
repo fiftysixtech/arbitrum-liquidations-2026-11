@@ -2,11 +2,13 @@
 
 Every liquidation on eleven Arbitrum lending markets over 30 days, and every Chainlink Smart Value Recapture (SVR) auction among them, measured by [Fiftysix](https://fiftysix.tech) from its own Arbitrum node. The watcher that collected it only reads from the chain and holds no keys.
 
-**Analysis:** [Who Keeps the Liquidation Bonus](https://fiftysix.tech/solver/aave-liquidation-bonus-arbitrum/), on what the auctions leave the liquidators who win them.
+**Analysis:**
+- [Who Keeps the Liquidation Bonus](https://fiftysix.tech/solver/aave-liquidation-bonus-arbitrum/), on what the auctions leave the liquidators who win them (8–15 November; tag `post-2026-11-17`).
+- [Inside the Auction and Beside It](https://fiftysix.tech/research/arbitrum-liquidations-december-2026/), on the 3–5 December crash: how much of the bonus reached the auction, and the race beside it.
 
 The window is 8 November 2026 00:00 UTC up to (not including) 8 December 2026 00:00 UTC.
 
-This is the second version, extended on 8 December 2026 to cover the 3–5 December crash. The first version, published on 17 November and covering 8–15 November, is the git tag `post-2026-11-17`.
+This is version 2.1. Version 2, on 8 December 2026, extended the data to cover the 3–5 December crash; 2.1 adds the files behind the December research (see "Research files" below). The first version, published on 17 November and covering 8–15 November, is the git tag `post-2026-11-17`.
 
 ## At a glance
 
@@ -24,6 +26,8 @@ This is the second version, extended on 8 December 2026 to cover the 3–5 Decem
 | `liquidations.csv` | One row per liquidation event (6,501 rows) |
 | `markets.csv` | The markets watched, with their contract addresses (12 rows; 11 watched) |
 | `check_tx.py` | Checks any transaction against an Arbitrum node. Python 3, standard library only |
+| `racers.py` | For Aave liquidations outside the auction: why each position was open, and what the liquidator side kept. Python 3, standard library only |
+| `research/` | The files behind the December research; see "Research files" below |
 | `LICENSE` | CC BY 4.0 |
 | `CITATION.cff` | How to cite this dataset |
 
@@ -73,6 +77,24 @@ RPC=https://your-arbitrum-rpc python3 check_tx.py <hash> <hash> ...
 ```
 
 Pass full 66-character hashes. `RPC` defaults to `http://127.0.0.1:8547`, a local Arbitrum (Nitro) node.
+
+## Research files
+
+The figures in [Inside the Auction and Beside It](https://fiftysix.tech/research/arbitrum-liquidations-december-2026/) that do not come straight from the three main CSVs come from these files.
+
+| File | What it holds |
+|---|---|
+| `research/2026-12/explain-summary.csv` | One row per priced auction from 8 November to 7 December (491 rows): the winner's token flows reduced to the bid, the bonus, the collateral sale against Aave's price, the market gain or loss, the winner's margin in ETH and any payments to third addresses. From `liqwatch explain` on our node, 10 December 2026 |
+| `research/2026-12/bid-vs-sale.csv` | The 262 of those auctions whose winner sold the collateral in one readable sale: the sale's gain or loss and the winning bid, each as a share of the bonus (the report's Chart 2) |
+| `research/2026-12/racers-3-5-dec.csv` | One row per non-dust Aave liquidation transaction outside any auction from 3 to 5 December (2,642 rows): why the position was open, blocks after the nearest auction, the bonus at the public Chainlink feed, and what the liquidator side kept as a low-high range. Output of `racers.py`, 10 December 2026 |
+
+To reproduce the racer file against your own node:
+
+```
+python3 racers.py --data . --rpc http://127.0.0.1:8547 --since 2026-12-03T00:00 --until 2026-12-06T00:00 --csv racers.csv > racers-report.txt
+```
+
+It makes about 6,000 batched calls, so point it at your own node or a provider that allows batches.
 
 ## Method
 
