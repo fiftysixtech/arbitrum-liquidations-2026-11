@@ -4,11 +4,11 @@ Every liquidation on eleven Arbitrum lending markets over 30 days, and every Cha
 
 **Analysis:**
 - [Who Keeps the Liquidation Bonus](https://fiftysix.tech/solver/aave-liquidation-bonus-arbitrum/), on what the auctions leave the liquidators who win them (8–15 November; tag `post-2026-11-17`).
-- [Inside the Auction and Beside It](https://fiftysix.tech/research/arbitrum-liquidations-december-2026/), on the 3–5 December crash: how much of the bonus reached the auction, and the race beside it.
+- [Chainlink SVR in a Crash: Aave Liquidations on Arbitrum](https://fiftysix.tech/research/arbitrum-liquidations-december-2026/), on the 3–5 December crash: how much of the bonus reached the auction, and the race beside it.
 
 The window is 8 November 2026 00:00 UTC up to (not including) 8 December 2026 00:00 UTC.
 
-This is version 2.1. Version 2, on 8 December 2026, extended the data to cover the 3–5 December crash; 2.1 adds the files behind the December research (see "Research files" below). The first version, published on 17 November and covering 8–15 November, is the git tag `post-2026-11-17`.
+This is version 2.2. Version 2, on 8 December 2026, extended the data to cover the 3–5 December crash; 2.1 added the files behind the December research, and 2.2 adds the script that computes its recapture figures (see "Research files" below). The first version, published on 17 November and covering 8–15 November, is the git tag `post-2026-11-17`.
 
 ## At a glance
 
@@ -80,10 +80,11 @@ Pass full 66-character hashes. `RPC` defaults to `http://127.0.0.1:8547`, a loca
 
 ## Research files
 
-The figures in [Inside the Auction and Beside It](https://fiftysix.tech/research/arbitrum-liquidations-december-2026/) that do not come straight from the three main CSVs come from these files.
+The figures in [Chainlink SVR in a Crash](https://fiftysix.tech/research/arbitrum-liquidations-december-2026/) that do not come straight from the three main CSVs come from these files.
 
 | File | What it holds |
 |---|---|
+| `research/2026-12/recapture.py` | Computes the report's recapture figures (Aave auctions only, calm and crash) from `liquidations.csv` and `auctions.csv`, with its pricing rules in the header. Run `python3 research/2026-12/recapture.py --data .` |
 | `research/2026-12/explain-summary.csv` | One row per priced auction from 8 November to 7 December (491 rows): the winner's token flows reduced to the bid, the bonus, the collateral sale against Aave's price, the market gain or loss, the winner's margin in ETH and any payments to third addresses. From `liqwatch explain` on our node, 10 December 2026 |
 | `research/2026-12/bid-vs-sale.csv` | The 262 of those auctions whose winner sold the collateral in one readable sale: the sale's gain or loss and the winning bid, each as a share of the bonus (the report's Chart 2) |
 | `research/2026-12/racers-3-5-dec.csv` | One row per non-dust Aave liquidation transaction outside any auction from 3 to 5 December (2,642 rows): why the position was open, blocks after the nearest auction, the bonus at the public Chainlink feed, and what the liquidator side kept as a low-high range. Output of `racers.py`, 10 December 2026 |
